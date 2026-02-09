@@ -1,0 +1,413 @@
+/*
+ * ===========================================
+ * AI Interview Coach - Authentication Styles
+ * ===========================================
+ * 
+ * Theme: Modern Black & White
+ * - Dark background
+ * - White/gray text
+ * - Minimal, professional design
+ */
+
+/* ===========================================
+   CSS Variables (Easy to customize)
+   =========================================== */
+:root {
+    /* Colors */
+    --bg-primary: #0a0a0a;          /* Main background - near black */
+    --bg-secondary: #111111;         /* Card background */
+    --bg-tertiary: #1a1a1a;          /* Input background */
+    
+    --text-primary: #ffffff;         /* Main text - white */
+    --text-secondary: #a0a0a0;       /* Muted text - gray */
+    --text-placeholder: #555555;     /* Placeholder text */
+    
+    --border-color: #2a2a2a;         /* Border color */
+    --border-focus: #ffffff;         /* Border when focused */
+    
+    --accent: #ffffff;               /* Accent color - white */
+    --accent-hover: #e0e0e0;         /* Accent hover state */
+    
+    --error: #ff4d4d;                /* Error message color */
+    --success: #4dff4d;              /* Success message color */
+    
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 0.75rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    --spacing-2xl: 3rem;
+    
+    /* Border Radius */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    
+    /* Shadows */
+    --shadow-soft: 0 4px 6px -1px rgba(0, 0, 0, 0.3),
+                   0 2px 4px -1px rgba(0, 0, 0, 0.2);
+    --shadow-medium: 0 10px 15px -3px rgba(0, 0, 0, 0.4),
+                     0 4px 6px -2px rgba(0, 0, 0, 0.3);
+    --shadow-large: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    
+    /* Transitions */
+    --transition-fast: 150ms ease;
+    --transition-normal: 250ms ease;
+    --transition-slow: 350ms ease;
+}
+
+/* ===========================================
+   Reset & Base Styles
+   =========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--spacing-lg);
+    
+    /* Subtle gradient background */
+    background-image: 
+        radial-gradient(ellipse at top, #1a1a2e 0%, transparent 50%),
+        radial-gradient(ellipse at bottom, #16213e 0%, transparent 50%);
+}
+
+/* ===========================================
+   Main Container
+   =========================================== */
+.container {
+    width: 100%;
+    max-width: 420px;
+}
+
+/* ===========================================
+   Auth Card (Login & Signup)
+   =========================================== */
+.auth-card {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-2xl);
+    box-shadow: var(--shadow-large);
+    
+    /* Smooth fade-in animation */
+    animation: fadeIn var(--transition-slow);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===========================================
+   Card Header
+   =========================================== */
+.card-header {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+}
+
+.card-header h1 {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-xs);
+    letter-spacing: -0.5px;
+}
+
+.card-header p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* ===========================================
+   Form Styles
+   =========================================== */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+/* Input Group (Label + Input + Error) */
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+/* Labels */
+.input-group label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: color var(--transition-fast);
+}
+
+/* Focus state - highlight label */
+.input-group:focus-within label {
+    color: var(--text-primary);
+}
+
+/* Input Fields */
+.input-group input {
+    width: 100%;
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    outline: none;
+    transition: all var(--transition-fast);
+}
+
+.input-group input::placeholder {
+    color: var(--text-placeholder);
+}
+
+/* Input Focus State */
+.input-group input:focus {
+    border-color: var(--border-focus);
+    background-color: var(--bg-secondary);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+}
+
+/* Input Error State */
+.input-group input.error {
+    border-color: var(--error);
+}
+
+.input-group input.error:focus {
+    box-shadow: 0 0 0 3px rgba(255, 77, 77, 0.2);
+}
+
+/* Error Messages */
+.error-message {
+    font-size: 0.8rem;
+    color: var(--error);
+    min-height: 1.2em;
+    opacity: 0;
+    transform: translateY(-5px);
+    transition: all var(--transition-fast);
+}
+
+.error-message.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Server Messages (Success/Error from API) */
+.server-message {
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    text-align: center;
+    display: none;
+    animation: fadeIn var(--transition-fast);
+}
+
+.server-message.error {
+    display: block;
+    background-color: rgba(255, 77, 77, 0.1);
+    border: 1px solid rgba(255, 77, 77, 0.3);
+    color: var(--error);
+}
+
+.server-message.success {
+    display: block;
+    background-color: rgba(77, 255, 77, 0.1);
+    border: 1px solid rgba(77, 255, 77, 0.3);
+    color: var(--success);
+}
+
+/* ===========================================
+   Buttons
+   =========================================== */
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    font-size: 0.95rem;
+    font-weight: 500;
+    border: 2px solid transparent;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    outline: none;
+}
+
+/* Primary Button (Filled) */
+.btn-primary {
+    background-color: var(--accent);
+    color: var(--bg-primary);
+    border-color: var(--accent);
+    margin-top: var(--spacing-sm);
+}
+
+.btn-primary:hover {
+    background-color: var(--bg-primary);
+    color: var(--accent);
+}
+
+.btn-primary:active {
+    transform: scale(0.98);
+}
+
+.btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Outline Button */
+.btn-outline {
+    background-color: transparent;
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+.btn-outline:hover {
+    background-color: var(--text-primary);
+    color: var(--bg-primary);
+    border-color: var(--text-primary);
+}
+
+/* Button Loading State */
+.btn-loader {
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* ===========================================
+   Form Switch (Login ↔ Signup)
+   =========================================== */
+.switch-form {
+    text-align: center;
+    margin-top: var(--spacing-lg);
+    padding-top: var(--spacing-lg);
+    border-top: 1px solid var(--border-color);
+}
+
+.switch-form p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.switch-form a {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: opacity var(--transition-fast);
+}
+
+.switch-form a:hover {
+    opacity: 0.8;
+    text-decoration: underline;
+}
+
+/* ===========================================
+   Welcome Card (After Login)
+   =========================================== */
+.welcome-card {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-2xl) var(--spacing-xl);
+    box-shadow: var(--shadow-large);
+    text-align: center;
+    animation: fadeIn var(--transition-slow);
+}
+
+.welcome-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.welcome-greeting {
+    font-size: 1rem;
+    color: var(--text-secondary);
+}
+
+.welcome-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.5px;
+    line-height: 1.3;
+}
+
+.welcome-subtitle {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-md);
+}
+
+/* ===========================================
+   Responsive Design
+   =========================================== */
+@media (max-width: 480px) {
+    body {
+        padding: var(--spacing-md);
+    }
+    
+    .auth-card,
+    .welcome-card {
+        padding: var(--spacing-xl) var(--spacing-lg);
+    }
+    
+    .card-header h1,
+    .welcome-title {
+        font-size: 1.5rem;
+    }
+}
+
+/* ===========================================
+   Utility Classes
+   =========================================== */
+.hidden {
+    display: none !important;
+}
+
+.fade-out {
+    animation: fadeOut var(--transition-normal);
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+}

@@ -1,0 +1,10 @@
+D:\vs_code\AI_interview_coach\backend\src\main\java\com\interviewcoach\config\WebConfig.java
+D:\vs_code\AI_interview_coach\backend\src\main\java\com\interviewcoach\dto\ApiResponse.java
+D:\vs_code\AI_interview_coach\backend\src\main\java\com\interviewcoach\AuthApplication.java
+D:\vs_code\AI_interview_coach\backend\src\main\java\com\interviewcoach\controller\AuthController.java
+D:\vs_code\AI_interview_coach\backend\src\main\java\com\interviewcoach\dto\LoginRequest.java
+D:\vs_code\AI_interview_coach\backend\src\main\java\com\interviewcoach\repository\UserRepository.java
+D:\vs_code\AI_interview_coach\backend\src\main\java\com\interviewcoach\dto\UserResponse.java
+D:\vs_code\AI_interview_coach\backend\src\main\java\com\interviewcoach\dto\SignupRequest.java
+D:\vs_code\AI_interview_coach\backend\src\main\java\com\interviewcoach\service\AuthService.java
+D:\vs_code\AI_interview_coach\backend\src\main\java\com\interviewcoach\entity\User.java

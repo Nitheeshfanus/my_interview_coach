@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Interview Coach - Login</title>
+    
+    <!-- Link to external CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Google Fonts - Clean modern font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <!-- 
+        Main Container
+        Holds all views (login, signup, welcome)
+        Only one view is visible at a time
+    -->
+    <div class="container">
+        
+        <!-- ============================================
+             LOGIN VIEW
+             ============================================ -->
+        <div id="loginView" class="auth-card">
+            
+            <!-- Card Header -->
+            <div class="card-header">
+                <h1>Welcome Back</h1>
+                <p>Sign in to continue your journey</p>
+            </div>
+            
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form">
+                
+                <!-- Email Field -->
+                <div class="input-group">
+                    <label for="loginEmail">Email</label>
+                    <input 
+                        type="email" 
+                        id="loginEmail" 
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                    >
+                    <!-- Error message appears here -->
+                    <span class="error-message" id="loginEmailError"></span>
+                </div>
+                
+                <!-- Password Field -->
+                <div class="input-group">
+                    <label for="loginPassword">Password</label>
+                    <input 
+                        type="password" 
+                        id="loginPassword" 
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                    >
+                    <span class="error-message" id="loginPasswordError"></span>
+                </div>
+                
+                <!-- Server Error Message -->
+                <div class="server-message" id="loginServerMessage"></div>
+                
+                <!-- Submit Button -->
+                <button type="submit" class="btn btn-primary">
+                    <span class="btn-text">Login</span>
+                    <span class="btn-loader" style="display: none;">●●●</span>
+                </button>
+            </form>
+            
+            <!-- Switch to Signup -->
+            <div class="switch-form">
+                <p>Don't have an account? 
+                    <a href="#" id="showSignup">Create one</a>
+                </p>
+            </div>
+        </div>
+        
+        <!-- ============================================
+             SIGNUP VIEW
+             ============================================ -->
+        <div id="signupView" class="auth-card" style="display: none;">
+            
+            <!-- Card Header -->
+            <div class="card-header">
+                <h1>Create Account</h1>
+                <p>Start your interview preparation journey</p>
+            </div>
+            
+            <!-- Signup Form -->
+            <form id="signupForm" class="auth-form">
+                
+                <!-- Full Name Field -->
+                <div class="input-group">
+                    <label for="signupName">Full Name</label>
+                    <input 
+                        type="text" 
+                        id="signupName" 
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                    >
+                    <span class="error-message" id="signupNameError"></span>
+                </div>
+                
+                <!-- Email Field -->
+                <div class="input-group">
+                    <label for="signupEmail">Email</label>
+                    <input 
+                        type="email" 
+                        id="signupEmail" 
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                    >
+                    <span class="error-message" id="signupEmailError"></span>
+                </div>
+                
+                <!-- Password Field -->
+                <div class="input-group">
+                    <label for="signupPassword">Password</label>
+                    <input 
+                        type="password" 
+                        id="signupPassword" 
+                        placeholder="Create a password (min 6 characters)"
+                        autocomplete="new-password"
+                    >
+                    <span class="error-message" id="signupPasswordError"></span>
+                </div>
+                
+                <!-- Confirm Password Field -->
+                <div class="input-group">
+                    <label for="signupConfirmPassword">Confirm Password</label>
+                    <input 
+                        type="password" 
+                        id="signupConfirmPassword" 
+                        placeholder="Confirm your password"
+                        autocomplete="new-password"
+                    >
+                    <span class="error-message" id="signupConfirmPasswordError"></span>
+                </div>
+                
+                <!-- Server Error Message -->
+                <div class="server-message" id="signupServerMessage"></div>
+                
+                <!-- Submit Button -->
+                <button type="submit" class="btn btn-primary">
+                    <span class="btn-text">Create Account</span>
+                    <span class="btn-loader" style="display: none;">●●●</span>
+                </button>
+            </form>
+            
+            <!-- Switch to Login -->
+            <div class="switch-form">
+                <p>Already have an account? 
+                    <a href="#" id="showLogin">Sign in</a>
+                </p>
+            </div>
+        </div>
+        
+        <!-- ============================================
+             WELCOME VIEW (After Login)
+             ============================================ -->
+        <div id="welcomeView" class="welcome-card" style="display: none;">
+            
+            <!-- Welcome Content -->
+            <div class="welcome-content">
+                
+                <!-- User Greeting -->
+                <p class="welcome-greeting">Hello, <span id="userName">User</span>!</p>
+                
+                <!-- Main Title -->
+                <h1 class="welcome-title">Your AI Powered Interview Coach</h1>
+                
+                <!-- Subtitle -->
+                <p class="welcome-subtitle">Get ready to ace your next interview</p>
+                
+                <!-- Logout Button -->
+                <button id="logoutBtn" class="btn btn-outline">
+                    Logout
+                </button>
+            </div>
+        </div>
+        
+    </div>
+    
+    <!-- Link to external JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
