@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Interview Coach - Dashboard</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="page">
+        <!-- Navigation Bar -->
+        <nav class="navbar">
+            <div class="nav-brand">AI Interview Coach</div>
+            <div class="nav-links">
+                <a href="../profile/" class="nav-link">Profile</a>
+                <a href="#" class="nav-link" onclick="showComingSoon('History')">History</a>
+                <button class="nav-link logout-btn" id="logoutBtn">Logout</button>
+            </div>
+        </nav>
+
+        <!-- Welcome Section -->
+        <header class="welcome-section">
+            <h1>Welcome, <span id="userName">User</span>!</h1>
+            <p class="subtitle">Ready to practice today?</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            <!-- Start Interview Section -->
+            <section class="card interview-section">
+                <h2>Start Interview</h2>
+                <p>Choose your practice mode</p>
+                <div class="interview-buttons">
+                    <button class="btn btn-interview" onclick="showComingSoon('Technical Interview')">
+                        <span class="btn-icon">💻</span>
+                        <span>Technical Interview</span>
+                    </button>
+                    <button class="btn btn-interview" onclick="showComingSoon('DSA Practice')">
+                        <span class="btn-icon">🧮</span>
+                        <span>DSA Practice</span>
+                    </button>
+                    <button class="btn btn-interview" onclick="showComingSoon('HR Interview')">
+                        <span class="btn-icon">👔</span>
+                        <span>HR Interview</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Stats and Resume Row -->
+            <div class="stats-resume-row">
+                <!-- Stats Section -->
+                <section class="card stats-section">
+                    <h2>Your Stats</h2>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-value" id="interviewsTaken">0</span>
+                            <span class="stat-label">Interviews Taken</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="lastScore">0</span>
+                            <span class="stat-label">Last Score</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="bestScore">0</span>
+                            <span class="stat-label">Best Score</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Resume Status Section -->
+                <section class="card resume-section">
+                    <h2>Resume Status</h2>
+                    <div id="resumeStatus" class="resume-status">
+                        <span class="status-icon">⏳</span>
+                        <span class="status-text">Loading...</span>
+                    </div>
+                    <a href="../profile/" class="btn btn-secondary">Go to Profile</a>
+                </section>
+            </div>
+        </main>
+
+        <!-- Coming Soon Modal -->
+        <div id="comingSoonModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <h3 id="modalTitle">Coming Soon</h3>
+                <p>This feature is under development.</p>
+                <button class="btn btn-primary" onclick="closeModal()">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

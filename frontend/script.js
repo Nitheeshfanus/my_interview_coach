@@ -302,6 +302,29 @@ function validateSignupForm() {
 // ===========================================
 
 /**
+ * Store tokens in localStorage
+ */
+function storeTokens(accessToken, refreshToken) {
+    localStorage.setItem('accessToken', accessToken);
+    localStorage.setItem('refreshToken', refreshToken);
+}
+
+/**
+ * Clear tokens from localStorage
+ */
+function clearTokens() {
+    localStorage.removeItem('accessToken');
+    localStorage.removeItem('refreshToken');
+}
+
+/**
+ * Get access token from localStorage
+ */
+function getAccessToken() {
+    return localStorage.getItem('accessToken');
+}
+
+/**
  * Call the login API
  * @param {string} email - User's email
  * @param {string} password - User's password
@@ -316,7 +339,14 @@ async function loginAPI(email, password) {
         body: JSON.stringify({ email, password }),
     });
     
-    return response.json();
+    const data = await response.json();
+    
+    // Convert to consistent format
+    if (response.ok) {
+        return { success: true, data };
+    } else {
+        return { success: false, message: data.message || 'Login failed' };
+    }
 }
 
 /**
@@ -335,7 +365,14 @@ async function signupAPI(fullName, email, password) {
         body: JSON.stringify({ fullName, email, password }),
     });
     
-    return response.json();
+    const data = await response.json();
+    
+    // Convert to consistent format
+    if (response.ok) {
+        return { success: true, data };
+    } else {
+        return { success: false, message: data.message || 'Signup failed' };
+    }
 }
 
 // ===========================================
@@ -371,9 +408,11 @@ async function handleLogin(event) {
         const response = await loginAPI(email, password);
         
         if (response.success) {
-            // Login successful - show welcome view
-            const userName = response.data?.fullName || 'User';
-            showWelcomeView(userName);
+            // Store JWT tokens
+            storeTokens(response.data.accessToken, response.data.refreshToken);
+            
+            // Login successful - redirect to dashboard
+            window.location.href = 'dashboard/';
         } else {
             // Show error message
             showServerMessage(loginServerMessage, response.message, true);
@@ -422,15 +461,11 @@ async function handleSignup(event) {
         const response = await signupAPI(fullName, email, password);
         
         if (response.success) {
-            // Signup successful - show success message then switch to login
-            showServerMessage(signupServerMessage, response.message, false);
+            // Store JWT tokens
+            storeTokens(response.data.accessToken, response.data.refreshToken);
             
-            // After 2 seconds, switch to login view
-            setTimeout(() => {
-                showLoginView();
-                // Pre-fill email in login form for convenience
-                loginEmail.value = email;
-            }, 2000);
+            // Signup successful - redirect to dashboard
+            window.location.href = 'dashboard/';
         } else {
             // Show error message
             showServerMessage(signupServerMessage, response.message, true);
@@ -453,8 +488,10 @@ async function handleSignup(event) {
  * Handle logout button click
  */
 function handleLogout() {
-    // Simply switch back to login view
-    // In a real app, you'd also clear tokens/sessions
+    // Clear JWT tokens
+    clearTokens();
+    
+    // Switch back to login view
     showLoginView();
 }
 
@@ -510,6 +547,46 @@ function initEventListeners() {
 }
 
 // ===========================================
+// Session Restore
+// ===========================================
+
+/**
+ * Check if user is already logged in (has valid token)
+ * If so, show welcome view directly
+ */
+async function checkExistingSession() {
+    const token = getAccessToken();
+    if (!token) {
+        // No token, show login
+        loginEmail.focus();
+        return;
+    }
+
+    try {
+        // Verify token by calling /me endpoint
+        const response = await fetch(`${API_BASE_URL}/me`, {
+            method: 'GET',
+            headers: {
+                'Authorization': `Bearer ${token}`
+            }
+        });
+
+        if (response.ok) {
+            // Already logged in - redirect to dashboard
+            window.location.href = 'dashboard/';
+        } else {
+            // Token invalid, clear and show login
+            clearTokens();
+            loginEmail.focus();
+        }
+    } catch (error) {
+        // Network error, stay on login
+        console.error('Session check failed:', error);
+        loginEmail.focus();
+    }
+}
+
+// ===========================================
 // Initialize Application
 // ===========================================
 
@@ -523,6 +600,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // Set up all event listeners
     initEventListeners();
     
-    // Focus on first input
-    loginEmail.focus();
+    // Check if user already logged in
+    checkExistingSession();
 });

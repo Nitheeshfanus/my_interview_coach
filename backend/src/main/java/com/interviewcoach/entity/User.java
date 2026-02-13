@@ -36,6 +36,26 @@ public class User {
     // TODO: In production, use BCrypt or similar encryption!
     @Column(name = "password", nullable = false)
     private String password;
+
+    // ===========================================
+    // Profile Fields (Optional)
+    // ===========================================
+
+    @Column(name = "phone")
+    private String phone;
+
+    @Column(name = "target_role")
+    private String targetRole;
+
+    @Column(name = "experience")
+    private String experience;
+
+    @Column(name = "education")
+    private String education;
+
+    // Comma-separated skills (e.g., "Java,SQL,DSA")
+    @Column(name = "skills", length = 2000)
+    private String skills;
     
     // ===========================================
     // Constructors
@@ -91,6 +111,46 @@ public class User {
     public void setPassword(String password) {
         this.password = password;
     }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public void setPhone(String phone) {
+        this.phone = phone;
+    }
+
+    public String getTargetRole() {
+        return targetRole;
+    }
+
+    public void setTargetRole(String targetRole) {
+        this.targetRole = targetRole;
+    }
+
+    public String getExperience() {
+        return experience;
+    }
+
+    public void setExperience(String experience) {
+        this.experience = experience;
+    }
+
+    public String getEducation() {
+        return education;
+    }
+
+    public void setEducation(String education) {
+        this.education = education;
+    }
+
+    public String getSkills() {
+        return skills;
+    }
+
+    public void setSkills(String skills) {
+        this.skills = skills;
+    }
     
     // ===========================================
     // toString - helpful for debugging
@@ -104,6 +164,11 @@ public class User {
                 ", email='" + email + '\'' +
                 // Don't print password in logs for security
                 ", password='[PROTECTED]'" +
+            ", phone='" + phone + '\'' +
+            ", targetRole='" + targetRole + '\'' +
+            ", experience='" + experience + '\'' +
+            ", education='" + education + '\'' +
+            ", skills='" + skills + '\'' +
                 '}';
     }
 }

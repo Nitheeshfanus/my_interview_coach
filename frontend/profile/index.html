@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Interview Coach - Profile</title>
+
+    <link rel="stylesheet" href="profile.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="page">
+        <header class="hero">
+            <div class="hero-text">
+                <p class="eyebrow">AI Powered Interview Coach</p>
+                <h1>Your Profile</h1>
+                <p class="subtitle">Keep your details up to date so your coaching plan stays relevant.</p>
+            </div>
+            <a class="btn btn-ghost" href="../">Back to Home</a>
+        </header>
+
+        <main class="card">
+            <div class="card-header">
+                <h2>Profile Details</h2>
+                <p>Everything below is private to your account.</p>
+            </div>
+
+            <div id="profileMessage" class="message"></div>
+
+            <form id="profileForm" class="profile-form">
+                <div class="form-row">
+                    <div class="field">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" placeholder="Your full name" required>
+                    </div>
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" readonly>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="field">
+                        <label for="phone">Phone</label>
+                        <input type="text" id="phone" placeholder="9876543210">
+                    </div>
+                    <div class="field">
+                        <label for="targetRole">Target Role</label>
+                        <input type="text" id="targetRole" placeholder="Backend Developer">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="field">
+                        <label for="experience">Experience</label>
+                        <input type="text" id="experience" placeholder="Fresher">
+                    </div>
+                    <div class="field">
+                        <label for="education">Education</label>
+                        <input type="text" id="education" placeholder="B.E CSE">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="skills">Skills (comma separated)</label>
+                    <input type="text" id="skills" placeholder="Java, Spring, DBMS">
+                </div>
+
+                <div class="actions">
+                    <button type="submit" class="btn btn-solid">
+                        <span class="btn-text">Save Changes</span>
+                        <span class="btn-loader" style="display: none;">...</span>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Resume Upload Section -->
+            <div class="resume-section">
+                <div class="section-header">
+                    <h3>Resume</h3>
+                    <p>Upload your resume (PDF only, max 5MB)</p>
+                </div>
+
+                <div id="resumeMessage" class="message"></div>
+
+                <div class="resume-upload-area" id="resumeUploadArea">
+                    <div class="upload-icon">📄</div>
+                    <p class="upload-text">Drag & drop your PDF here or click to browse</p>
+                    <input type="file" id="resumeInput" accept=".pdf,application/pdf" hidden>
+                </div>
+
+                <div class="resume-status" id="resumeStatus" style="display: none;">
+                    <div class="resume-info">
+                        <span class="resume-icon">✅</span>
+                        <span class="resume-name" id="resumeFileName">resume.pdf</span>
+                    </div>
+                    <div class="resume-actions">
+                        <button type="button" class="btn btn-solid btn-sm" id="downloadResumeBtn">Download</button>
+                        <button type="button" class="btn btn-ghost btn-sm" id="changeResumeBtn">Change</button>
+                    </div>
+                </div>
+
+                <div class="upload-progress" id="uploadProgress" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <span class="progress-text">Uploading...</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="profile.js"></script>
+</body>
+</html>
+</html>
